@@ -1,0 +1,30 @@
+# Configuration Prometheus pour scraper les métriques Open5GS.
+# Open5GS expose un metrics exporter (format Prometheus) par fonction réseau.
+# Adapter les adresses aux IP/ports de VM1.
+global:
+  scrape_interval: 15s          # cohérent avec le KPI "paquets / 15 s"
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'open5gs-amf'
+    static_configs:
+      - targets: ['127.0.0.1:9090']
+        labels:
+          nf: 'amf'
+
+  - job_name: 'open5gs-smf'
+    static_configs:
+      - targets: ['127.0.0.1:9091']
+        labels:
+          nf: 'smf'
+
+  - job_name: 'open5gs-upf'
+    static_configs:
+      - targets: ['127.0.0.1:9092']
+        labels:
+          nf: 'upf'
+
+  # Métriques hôte (CPU/RAM de VM1) via node_exporter (optionnel)
+  - job_name: 'node'
+    static_configs:
+      - targets: ['127.0.0.1:9100']

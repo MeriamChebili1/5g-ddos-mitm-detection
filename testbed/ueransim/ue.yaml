@@ -1,0 +1,46 @@
+# Template d'UE UERANSIM.
+# Lancé avec `-n 100`, UERANSIM incrémente automatiquement l'IMSI à partir
+# du `supi` ci-dessous (999700000000001, 002, 003, ...). Les 100 abonnés
+# correspondants doivent exister dans MongoDB (voir open5gs/add_subscribers.sh)
+# avec les MÊMES clés K et OPc.
+
+supi: 'imsi-999700000000001'
+mcc: '999'
+mnc: '70'
+
+# Clés de sécurité (identiques côté UDM/MongoDB)
+key: '465B5CE8B199B49FAA5F0A2EE238A6BC'
+op: 'E8ED289DEBA952E4283B54E88E6183CA'
+opType: 'OPC'          # OP ou OPC
+amf: '8000'
+imeiSv: '4370816125816151'
+
+# gNB à contacter (IP de Radio Link Simulation -> IP de VM1)
+gnbSearchList:
+  - 127.0.0.1
+
+# Sessions PDU initiales
+sessions:
+  - type: 'IPv4'
+    apn: 'internet'
+    slice:
+      sst: 1
+
+configured-nssai:
+  - sst: 1
+default-nssai:
+  - sst: 1
+    sd: 1
+
+integrity:
+  IA1: true
+  IA2: true
+  IA3: true
+ciphering:
+  EA1: true
+  EA2: true
+  EA3: true
+
+integrityMaxRate:
+  uplink: 'full'
+  downlink: 'full'
